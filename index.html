@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TALO Performance Scoreboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">TAKE A LOOK</div>
+        <h1>Performance Scoreboard</h1>
+        <p class="sub">Daily · Weekly · Monthly WhatsApp Report Generator</p>
+      </div>
+      <div class="brand-card">
+        <strong>Safety</strong><span>80%</span>
+        <strong>Target</strong><span>100%</span>
+        <strong>Growth</strong><span>120%+</span>
+      </div>
+    </header>
+    <section class="notice"><strong>New scoring method:</strong> Safety Line = 80%, Target = 100%, above target = 100%+ performance.</section>
+    <main class="grid">
+      <section class="panel settings-panel">
+        <div class="panel-title"><h2>1. Setup</h2><span>OM backend</span></div>
+        <label>Month<input type="month" id="monthPicker" /></label>
+        <div class="split">
+          <label>Safety Line Amount<input type="number" id="safetyLine" value="80000" min="0" step="1000" /></label>
+          <label>100% Target Amount<input type="number" id="monthlyTarget" value="96000" min="0" step="1000" /></label>
+        </div>
+        <label>Weekly Off Day
+          <select id="offDay">
+            <option value="0">Sunday</option><option value="1">Monday</option><option value="2" selected>Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option>
+          </select>
+        </label>
+        <label>Extra Closed Dates <small>(optional, one per line)</small><textarea id="extraClosed" rows="4" placeholder="2026-06-17&#10;2026-06-18"></textarea></label>
+        <div class="stats">
+          <div><span>Operating Days</span><strong id="operatingDays">-</strong></div>
+          <div><span>Daily Safety</span><strong id="dailySafety">-</strong></div>
+          <div><span>Daily 100%</span><strong id="dailyTarget">-</strong></div>
+          <div><span>Daily 120%</span><strong id="dailyTier120">-</strong></div>
+        </div>
+      </section>
+      <section class="panel report-panel">
+        <div class="panel-title"><h2>2. Generate Report</h2><span>Copy to WhatsApp</span></div>
+        <div class="tabs" role="tablist"><button class="tab active" data-tab="daily">Daily</button><button class="tab" data-tab="weekly">Weekly</button><button class="tab" data-tab="monthly">Monthly</button></div>
+        <div class="tab-page active" id="dailyPage">
+          <div class="split"><label>Report Date<input type="date" id="dailyDate" /></label><label>Today Team Sales<input type="number" id="todaySales" placeholder="864" min="0" step="1" /></label></div>
+          <label>MTD Sales <small>(month-to-date, including today)</small><input type="number" id="dailyMtdSales" placeholder="15600" min="0" step="1" /></label>
+        </div>
+        <div class="tab-page" id="weeklyPage">
+          <div class="split"><label>Week Start<input type="date" id="weekStart" /></label><label>Week End<input type="date" id="weekEnd" /></label></div>
+          <label>Weekly Team Sales<input type="number" id="weeklySales" placeholder="15600" min="0" step="1" /></label>
+          <label>MTD Sales <small>(including this week)</small><input type="number" id="weeklyMtdSales" placeholder="15600" min="0" step="1" /></label>
+          <label>Main Focus Next Week<input type="text" id="weeklyFocus" placeholder="Each staff list hot leads before 11am" /></label>
+        </div>
+        <div class="tab-page" id="monthlyPage">
+          <label>Monthly Team Sales<input type="number" id="monthlySales" placeholder="103680" min="0" step="1" /></label>
+          <label>Next Month Focus<input type="text" id="monthlyFocus" placeholder="Push Ortho-K and higher-value packages" /></label>
+        </div>
+        <button class="primary" id="generateBtn">Generate WhatsApp Report</button>
+        <div class="result-header"><span>Preview</span><button class="copy" id="copyBtn">Copy</button></div>
+        <pre id="reportOutput">Fill in the fields, then click Generate.</pre>
+      </section>
+    </main>
+    <section class="panel formula-panel">
+      <div class="panel-title"><h2>3. Score Formula</h2><span>Simple staff view</span></div>
+      <div class="formula-grid">
+        <div><strong>Safety Score</strong><span>Safety Line is shown as 80% performance.</span></div>
+        <div><strong>Target Score</strong><span>100% Target is shown as 100% performance.</span></div>
+        <div><strong>Growth Score</strong><span>Above target becomes 100%+, 120%+, 140%+.</span></div>
+        <div><strong>Daily Score</strong><span>Today Sales compared with daily safety and daily target.</span></div>
+        <div><strong>MTD Score</strong><span>Month-to-date sales compared with required pace until today.</span></div>
+        <div><strong>Status</strong><span>RED &lt;70 · ORANGE 70-89 · YELLOW 90-99 · GREEN 100+</span></div>
+      </div>
+    </section>
+    <footer>Built for TALO internal operation use. Public report shows total team performance only.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
